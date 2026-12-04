@@ -68,8 +68,7 @@ const normalizedToken = token
  * so this effect does not synchronously update React state.
  */
 if (
-  normalizedToken.length !== 8 ||
-  !/^[A-F0-9]{8}$/.test(normalizedToken)
+  !/^(?:[A-F0-9]{8}|[A-F0-9]{16})$/.test(normalizedToken)
 ) {
   return;
 }
@@ -123,18 +122,16 @@ value: string
 const normalized = value
 .replace(/\s/g, "")
 .toUpperCase()
-.slice(0, 8);
+.slice(0, 16);
 
 
 setToken(normalized);
 
 /*
- * Changing the token clears the previous
- * database verification result. If the input
- * is already 8 characters but has an invalid
- * format, show that validation immediately.
+ * Changing the token clears the previous database result.
+ * Reject non-hexadecimal characters immediately.
  */
-if (normalized.length === 8 && !/^[A-F0-9]{8}$/.test(normalized)) {
+if (normalized.length > 0 && !/^[A-F0-9]*$/.test(normalized)) {
   setCheckState({
     checked: true,
     valid: false,
@@ -167,7 +164,7 @@ setVerifyState({
   const normalized = clipboardText
   .replace(/\s/g, "")
   .toUpperCase()
-  .slice(0, 8);
+  .slice(0, 16);
 
   handleTokenChange(normalized);
   } catch {
@@ -259,13 +256,13 @@ Voting Token </label>
             event.target.value
           )
         }
-        placeholder="Enter 8-character token"
+        placeholder="Enter voting token"
         autoComplete="off"
         autoCorrect="off"
         autoCapitalize="characters"
         spellCheck={false}
         disabled={isBusy}
-        maxLength={8}
+        maxLength={16}
         className={`h-14 pr-24 text-center text-lg font-semibold uppercase tracking-[0.3em] transition ${
           checkState.valid
             ? "border-emerald-500 focus:border-emerald-500"
@@ -310,9 +307,9 @@ Voting Token </label>
     </div>
 
     {!checkState.checked &&
-      token.length < 8 && (
+      token.length !== 8 && token.length !== 16 && (
         <p className="text-sm text-slate-500">
-          Enter your 8-character voting token.
+          Enter an 8- or 16-character voting token.
         </p>
       )}
 

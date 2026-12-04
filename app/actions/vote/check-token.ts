@@ -22,11 +22,11 @@ export async function checkTokenAction(
     };
   }
 
-  // Your generated tokens are 8 hexadecimal characters.
-  if (!/^[A-F0-9]{8}$/.test(normalizedToken)) {
+  // Accept existing 8-character tokens and new 16-character tokens.
+  if (!/^(?:[A-F0-9]{8}|[A-F0-9]{16})$/.test(normalizedToken)) {
     return {
       valid: false,
-      message: "Token must contain 8 characters.",
+      message: "Token must contain 8 or 16 hexadecimal characters.",
     };
   }
 

@@ -16,8 +16,8 @@ export async function verifyTokenAction(
     return { success: false, message: "Please enter your voting token." };
   }
 
-  if (!/^[A-F0-9]{8}$/.test(token)) {
-    return { success: false, message: "Token must contain 8 characters." };
+  if (!/^(?:[A-F0-9]{8}|[A-F0-9]{16})$/.test(token)) {
+    return { success: false, message: "Token must contain 8 or 16 hexadecimal characters." };
   }
 
   try {
