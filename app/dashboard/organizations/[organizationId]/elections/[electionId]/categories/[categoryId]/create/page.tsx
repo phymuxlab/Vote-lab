@@ -1,3 +1,5 @@
+import { notFound } from "next/navigation";
+import { requireCategoryOwner } from "@/lib/auth/authorization";
 import NomineeForm from "@/components/nominees/NomineeForm";
 
 interface PageProps {
@@ -16,6 +18,13 @@ export default async function CreateNomineePage({
     electionId,
     categoryId,
   } = await params;
+
+  try {
+    const { category } = await requireCategoryOwner(categoryId);
+    if (category.election_id !== electionId) notFound();
+  } catch {
+    notFound();
+  }
 
   return (
     <NomineeForm

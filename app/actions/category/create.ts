@@ -9,7 +9,8 @@ import { enforceRateLimit } from "@/lib/rate-limit";
 export async function createCategoryAction(formData: FormData) {
   const organizationId = requiredText(formData.get("organization_id"), "Organization", 64);
   const electionId = requiredText(formData.get("election_id"), "Election", 64);
-  await requireElectionOwner(electionId);
+  const { election } = await requireElectionOwner(electionId);
+  if (election.organization_id !== organizationId) throw new Error("Organisation does not match this election.");
   await enforceRateLimit(`create-category:${electionId}`, 30, 3600);
 
   const name = requiredText(formData.get("name"), "Category name", 120);

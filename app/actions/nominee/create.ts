@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { createNominee } from "@/lib/nominees";
-import { requireCategoryOwner } from "@/lib/auth/authorization";
+import { requireCategoryOwner, requireElectionOwner } from "@/lib/auth/authorization";
 import { cleanText, requiredText } from "@/lib/validation";
 import { enforceRateLimit } from "@/lib/rate-limit";
 
@@ -13,6 +13,8 @@ export async function createNomineeAction(formData: FormData) {
 
   const { category } = await requireCategoryOwner(categoryId);
   if (category.election_id !== electionId) throw new Error("Category does not belong to this election.");
+  const { election } = await requireElectionOwner(electionId);
+  if (election.organization_id !== organizationId) throw new Error("Organisation does not match this election.");
 
   await enforceRateLimit(`create-nominee:${electionId}`, 100, 3600);
 

@@ -68,3 +68,9 @@ Do not run an included migration a second time against a database where the same
 8. Run lint, build and npm audit before launch.
 9. Review the Privacy, Terms, Cookies, Refund and Accessibility pages with the organisation's legal/compliance contact.
 10. Replace any placeholder business details before accepting real voters.
+
+## Latest MVP UI pass
+
+See [MVP-UI-UPDATE.md](./MVP-UI-UPDATE.md) for the public website/dashboard improvements and the final pre-launch test checklist.
+
+- [Organiser flow update and validation notes](./MVP-ORGANISER-FLOW-UPDATE.md)

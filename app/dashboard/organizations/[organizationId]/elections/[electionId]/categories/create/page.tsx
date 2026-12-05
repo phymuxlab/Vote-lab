@@ -1,3 +1,5 @@
+import { notFound } from "next/navigation";
+import { requireElectionOwner } from "@/lib/auth/authorization";
 import CategoryForm from "@/components/categories/CategoryForm";
 
 interface PageProps {
@@ -14,6 +16,13 @@ export default async function CreateCategoryPage({
     organizationId,
     electionId,
   } = await params;
+
+  try {
+    const { election } = await requireElectionOwner(electionId);
+    if (election.organization_id !== organizationId) notFound();
+  } catch {
+    notFound();
+  }
 
   return (
     <CategoryForm

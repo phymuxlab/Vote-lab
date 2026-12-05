@@ -5,6 +5,7 @@ import StatsCard from "@/components/dashboard/StatsCard";
 import VotesChart from "@/components/dashboard/VotesChart";
 import TopNominees from "@/components/dashboard/TopNominees";
 import QuickActions from "@/components/dashboard/QuickActions";
+import WorkspaceGuide from "@/components/dashboard/WorkspaceGuide";
 import { getDashboardStats } from "@/lib/dashboard";
 import { getVotesPerCategory } from "@/lib/analytics";
 import { Button } from "@/components/ui/button";
@@ -28,12 +29,14 @@ export default async function DashboardPage() {
           <Link href="/dashboard/organizations">
             <Button className="h-12 rounded-2xl bg-cyan-400 px-5 font-semibold text-slate-950 hover:bg-cyan-300">
               <Plus className="mr-2 h-4 w-4" aria-hidden="true" />
-              Create election
+              Choose organisation
               <ArrowUpRight className="ml-2 h-4 w-4" aria-hidden="true" />
             </Button>
           </Link>
         </div>
       </section>
+
+      <WorkspaceGuide organizations={stats.organizations} elections={stats.elections} categories={stats.categories} nominees={stats.nominees} published={stats.published} />
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3" aria-label="Workspace statistics">
         <StatsCard title="Organisations" value={stats.organizations} icon={Building2} color="bg-blue-500" />

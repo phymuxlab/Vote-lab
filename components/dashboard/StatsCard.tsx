@@ -19,9 +19,7 @@ export default function StatsCard({ title, value, icon: Icon, color }: StatsCard
           <Icon className="h-5 w-5 text-white" aria-hidden="true" />
         </div>
       </div>
-      <div className="mt-5 h-1 overflow-hidden rounded-full bg-white/5">
-        <div className="h-full w-1/2 rounded-full bg-gradient-to-r from-cyan-400 to-indigo-400 transition-all duration-500 group-hover:w-3/4" />
-      </div>
+      <div className="mt-5 border-t border-white/[0.06] pt-3 text-[11px] text-slate-600">Across your organisations</div>
     </div>
   );
 }

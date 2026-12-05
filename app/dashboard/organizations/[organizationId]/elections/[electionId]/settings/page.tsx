@@ -1,5 +1,7 @@
 import ElectionSettingsForm from "@/components/elections/settings/ElectionSettingsForm";
 import { getElectionSettings } from "@/lib/election-settings";
+import { requireElectionOwner } from "@/lib/auth/authorization";
+import { notFound } from "next/navigation";
 
 interface PageProps {
   params: Promise<{
@@ -14,6 +16,9 @@ export default async function ElectionSettingsPage({
   const { organizationId, electionId } =
     await params;
   
+  const access = await requireElectionOwner(electionId).catch(() => notFound());
+  if (access.election.organization_id !== organizationId) notFound();
+
   const settings = await getElectionSettings(electionId);
 
   return (

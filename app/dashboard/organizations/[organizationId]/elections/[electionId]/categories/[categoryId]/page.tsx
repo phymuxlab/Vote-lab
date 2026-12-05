@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import Image from "next/image";
 
 import { Button } from "@/components/ui/button";
@@ -25,6 +26,8 @@ export default async function CategoryPage({
   } = await params;
 
   const category = await getCategory(categoryId);
+
+  if (category.election_id !== electionId) notFound();
 
   const nominees =
     await getNomineesWithVotes(categoryId);
